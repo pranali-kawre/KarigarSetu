@@ -1,6 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -43,7 +46,12 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.firebase.auth)
+    //implementation(libs.firebase.storage.ktx)
+    implementation(libs.googleid)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
@@ -51,4 +59,27 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+
+
+    implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("com.google.firebase:firebase-messaging")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
+
+//    implementation("com.google.dagger:hilt-android:2.52")
+//    ksp("com.google.dagger:hilt-android-compiler:2.52")
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+
+    //implementation("com.google.firebase:firebase-firestore-storage-ktx")
+    //implementation("com.google.firebase:firebase-storage-ktx")
+
+    //implementation("com.google.firebase:firebase-storage")
+
+    implementation("com.google.firebase:firebase-database")
+
+    implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
+    implementation("androidx.navigation:navigation-compose:2.10.2")
 }

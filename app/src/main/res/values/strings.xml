@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">KarigarSetu</string>
+    <string name="sub_title">Empowering Traditional Craft</string>
+    <string name="choice">Choose how you want to continue:</string>
+
+    <string name="default_web_client_id" translatable="false">953249333995-as3j4sf9lrujsd98nilt7f469hpd4lnq.apps.googleusercontent.com</string>
 </resources>
