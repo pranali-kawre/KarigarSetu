@@ -1,12 +1,12 @@
-package com.example.karigarsetu.data.repository
-
+package com.example.karigarsetu.data.repository.impl
 //Sign Up function for those who are new user
 //login function those who are already registered
 //take userId from result
 //take All details for userId
 //Return the result as success or error
-
 import com.example.karigarsetu.data.model.UserProfile
+import com.example.karigarsetu.data.model.UserRole
+import com.example.karigarsetu.data.repository.AuthRepository
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.firestore
@@ -14,7 +14,6 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.tasks.await
 import javax.inject.Inject
 import javax.inject.Singleton
-import com.example.karigarsetu.data.model.UserRole
 
 @Singleton
 class AuthRepositoryImpl @Inject constructor() : AuthRepository {

@@ -1,58 +1,28 @@
 package com.example.karigarsetu.ui.navigation
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.NavHost
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import com.example.karigarsetu.ui.onboarding.AuthViewModel
-import com.example.karigarsetu.ui.onboarding.LoginScreen
-import com.example.karigarsetu.ui.onboarding.RoleSelectionScreen
+import androidx.navigation.navigation
+import com.example.karigarsetu.ui.feed.FeedGridScreen
+import com.example.karigarsetu.ui.myworkshop.MyWorkshopScreen
+import com.example.karigarsetu.ui.addpost.AddPostScreen
 
-
-
-@Composable
-fun NavGraph(
-    navController: NavHostController = rememberNavController()
-){
-    NavHost(
-        navController = navController,
-        startDestination = Screen.RoleSelectionScreen.route
-    ){
-        composable(route = Screen.RoleSelectionScreen.route){
-            RoleSelectionScreen(
-                onRoleChoosen = {
-                    navController.navigate(Screen.LoginScreen.route)
-                }
-            )
+fun NavGraphBuilder.artisanNavGraph(navController: NavController) {
+    navigation(
+        route = Screen.ArtisanGraph.route,
+        startDestination = Screen.FeedGridScreen.route
+    ) {
+        composable(route = Screen.FeedGridScreen.route) {
+            FeedGridScreen()
         }
-        composable(route = Screen.LoginScreen.route){ backStackEntry ->
-            val parentEntry = remember(backStackEntry) {
-                navController.getBackStackEntry(Screen.RoleSelectionScreen.route)
-            }
-            val viewModel: AuthViewModel = hiltViewModel(parentEntry)
 
-            LoginScreen(
-                viewModel = viewModel,
-
-                onLoginSuccess = {
-                    navController.navigate(Screen.MyWorkShopScreen.route) {
-                        popUpTo(Screen.LoginScreen.route) {
-                            inclusive = true
-                        }
-                    }
-                },
-                onGuestContinue = {
-                    navController.navigate(Screen.MyWorkShopScreen.route)
-                }
-            )
+        composable(route = Screen.MyWorkShopScreen.route) {
+            MyWorkshopScreen(navController)
         }
-//        composable(route = Screen.SignUpScreen.route){
-//            SignUpScreen(navController)
-//        }
-
+        composable(route = Screen.AddPostScreen.route) {
+            AddPostScreen()
+        }
     }
-
 }
+

@@ -5,10 +5,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
-import com.example.karigarsetu.data.repository.AuthRepositoryImpl
 import com.google.firebase.auth.FirebaseAuth
-import com.example.karigarsetu.data.repository.AuthRepository
-import javax.inject.Inject
 
 @InstallIn(SingletonComponent::class)
 @Module

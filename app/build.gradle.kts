@@ -52,15 +52,13 @@ dependencies {
     implementation(libs.firebase.auth)
     //implementation(libs.firebase.storage.ktx)
     implementation(libs.googleid)
+    implementation(libs.lifecycle.viewmodel.ktx)
     testImplementation(libs.junit)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
-
-
 
     implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
     implementation("com.google.firebase:firebase-firestore")
@@ -82,4 +80,10 @@ dependencies {
 
     implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
     implementation("androidx.navigation:navigation-compose:2.10.2")
+
+    implementation("androidx.compose.material:material-icons-extended")
+
+    implementation("io.coil-kt.coil3:coil-compose:3.6.3")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.6.3")
+
 }

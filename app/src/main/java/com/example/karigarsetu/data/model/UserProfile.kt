@@ -9,6 +9,8 @@ data class UserProfile (
     val userName: String = "",
     val avatarImage: AvatarImage = AvatarImage(),
     val displayName: String = "",
-    val call: String = "",
-    val location: String = ""
+    val phoneNumber: String = "",
+    val location: String = "",
+    val email: String = "",
+    val bio: String = ""
 )

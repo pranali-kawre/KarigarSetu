@@ -32,4 +32,5 @@ interface AuthRepository{
     suspend fun getProfileWithUid(
         userId: String
     ): Result<UserProfile>
-}
+
+    }

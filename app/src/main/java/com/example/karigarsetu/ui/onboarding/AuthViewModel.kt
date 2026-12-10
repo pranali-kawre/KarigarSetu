@@ -1,6 +1,5 @@
 package com.example.karigarsetu.ui.onboarding
 
-
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.karigarsetu.data.model.UserRole

@@ -1,4 +1,8 @@
 package com.example.karigarsetu.ui.navigation
 
-class BuyerNavGraph {
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+
+fun NavGraphBuilder.buyerNavGraph(navController: NavHostController) {
+
 }
